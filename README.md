@@ -8,10 +8,10 @@ Gestiona la facturació en català des del teu assistent d’IA. Pots consultar 
 
 ## Tria l’entorn
 
-| Connector | Ús | Compte | ZIP per a ChatGPT |
-| --- | --- | --- | --- |
-| **Verifart Demo** | Proves amb dades fictícies | [demo.verifart.cat](https://demo.verifart.cat) | [Descarrega la demo](https://demo.verifart.cat/verifart-chatgpt.zip) |
-| **Verifart Producció** | Dades reals del negoci | [app.verifart.cat](https://app.verifart.cat) | [Descarrega producció](https://app.verifart.cat/verifart-chatgpt.zip) |
+| Connector | Ús | Compte |
+| --- | --- | --- |
+| **Verifart Demo** | Proves amb dades fictícies | [demo.verifart.cat](https://demo.verifart.cat) |
+| **Verifart Producció** | Dades reals del negoci | [app.verifart.cat](https://app.verifart.cat) |
 
 Cada entorn té dades i autoritzacions independents. Abans de connectar-te, entra al compte de Verifart corresponent i revisa l’acord de tractament. Si tens el connector antic que apuntava a la demo, retira’l abans d’instal·lar els nous.
 
@@ -22,8 +22,6 @@ Cada entorn té dades i autoritzacions independents. Abans de connectar-te, entr
 3. Afegeix el marketplace. Obre **Navega pel directori**, tria **Verifart** i instal·la el connector de l’entorn que vols fer servir.
 4. Comprova el domini a la pantalla d’autorització i revisa els permisos. Si el directori no s’actualitza, reinicia l’app.
 5. Obre un xat nou i prova «Amb Verifart Demo, mostra’m els pressupostos pendents sense modificar cap dada».
-
-Si prefereixes el ZIP, descarrega’l de la taula i importa’l a **Plugins** al web de ChatGPT quan el teu compte tingui aquesta opció. Tria una sola via d’instal·lació per entorn.
 
 ## Codex CLI
 
@@ -54,6 +52,8 @@ La connexió inicial demana permisos de lectura. Revisa qualsevol ampliació aba
 
 ## Actualitzacions i ajuda
 
-El catàleg es genera a partir dels ZIP públics dels dos entorns. GitHub en comprova els canvis diàriament. El moment en què el client actualitza la còpia instal·lada depèn del client. Els ZIP importats manualment s’actualitzen per separat.
+Els connectors es mantenen directament en aquest repositori. Cada client decideix quan actualitza la còpia instal·lada.
+
+Per publicar canvis, edita [Verifart Demo](plugins/verifart-demo/) o [Verifart Producció](plugins/verifart/). Si el canvi és comú, aplica’l als dos entorns. Actualitza la versió a `plugin.json`, `.codex-plugin/plugin.json` i `.claude-plugin/plugin.json` de cada connector modificat. Executa `python3 check.py` abans de publicar.
 
 Per demanar ajuda, escriu a [info@verifart.cat](mailto:info@verifart.cat). Evita publicar factures, NIF, dades personals o credencials a les incidències de GitHub.
