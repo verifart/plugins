@@ -1,0 +1,32 @@
+{
+  "name": "verifart",
+  "interface": {
+    "displayName": "Verifart"
+  },
+  "plugins": [
+    {
+      "name": "verifart-demo",
+      "source": {
+        "source": "local",
+        "path": "./plugins/verifart-demo"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "verifart",
+      "source": {
+        "source": "local",
+        "path": "./plugins/verifart"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

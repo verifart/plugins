@@ -1,0 +1,19 @@
+{
+  "name": "verifart",
+  "owner": {
+    "name": "Verifart"
+  },
+  "metadata": {
+    "description": "Connectors MCP de Verifart per a la demo i la facturació real."
+  },
+  "plugins": [
+    {
+      "name": "verifart-demo",
+      "source": "./plugins/verifart-demo"
+    },
+    {
+      "name": "verifart",
+      "source": "./plugins/verifart"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "verifart": {
+      "type": "http",
+      "url": "https://app.verifart.cat/mcp"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "verifart-demo": {
+      "type": "http",
+      "url": "https://demo.verifart.cat/mcp"
+    }
+  }
+}

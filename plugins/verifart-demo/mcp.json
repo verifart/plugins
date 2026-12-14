@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "verifart-demo": {
+      "type": "streamable-http",
+      "url": "https://demo.verifart.cat/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://demo.verifart.cat/api/oauth/authorize",
+            "tokenUrl": "https://demo.verifart.cat/api/oauth/token",
+            "registrationUrl": "https://demo.verifart.cat/mcp/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": [
+              "contacts:read",
+              "services:read",
+              "quotes:read",
+              "delivery-notes:read",
+              "invoices:read",
+              "purchases:read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

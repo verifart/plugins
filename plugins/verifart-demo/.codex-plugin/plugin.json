@@ -1,0 +1,23 @@
+{
+  "name": "verifart-demo",
+  "version": "1.2.0",
+  "author": {
+    "name": "Verifart"
+  },
+  "description": "Verifart Demo · Consulta contactes i factures, prepara pressupostos i importa històrics.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Verifart Demo",
+    "shortDescription": "Proves amb dades fictícies",
+    "developerName": "Verifart",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "logo": "./assets/verifart.png",
+    "composerIcon": "./assets/verifart.png",
+    "defaultPrompt": "Consulta els meus pressupostos a Verifart Demo."
+  }
+}
