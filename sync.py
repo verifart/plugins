@@ -55,12 +55,13 @@ def build(name, host, label, subtitle):
     ui = dict(displayName=label, shortDescription=subtitle, developerName="Verifart",
               category="Productivity", capabilities=["Read", "Write"], logo=icon,
               composerIcon=icon, defaultPrompt=f"Consulta els meus pressupostos a {label}.")
-    base = dict(name=name, version=plugin["version"], author={"name": "Verifart"},
+    base = dict(name=name, version=plugin["version"] + "+desktop.1", author={"name": "Verifart"},
                 description=f"{label} · Consulta contactes i factures, prepara pressupostos i importa històrics.")
     save(root / "plugin.json", {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
                                 **base, "extensions": {"com.openai": {"interface": ui}}})
+    # Desktop discovers OAuth via MCP metadata and rejects extra server fields.
     save(root / "mcp.json", {"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-                             "mcpServers": {name: server}})
+                             "mcpServers": {name: {"type": "streamable-http", "url": origin + "/mcp"}}})
     # Compatibility with clients that read Codex manifests.
     save(root / ".codex-plugin/plugin.json", dict(**base, skills="./skills/",
                                                   mcpServers="./.mcp.json", interface=ui))
