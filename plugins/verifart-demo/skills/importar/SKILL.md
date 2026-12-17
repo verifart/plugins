@@ -13,7 +13,7 @@ Prepara un únic ZIP amb el manifest a l’arrel i les taules que corresponguin.
 
 Abans de pujar factures, comprova a **Configuració** del compte de destinació que les dades de facturació i de l’activitat fiscal siguin completes i que el NIF coincideixi amb el titular de l’històric. Si el paquet inclou un perfil complet per recuperar un compte buit, fes la mateixa comprovació amb `perfil.csv`. Si falten dades o els NIF difereixen, resol-ho amb l’usuari abans de pujar les factures.
 
-Per importar, revisa amb l’usuari el compte de destinació, els recomptes i les incidències. Quan autoritzi la importació, calcula el SHA-256 del ZIP acabat i invoca `importArchive` amb `sha256`. El client MCP gestiona el permís `archive:import`.
+Per importar, revisa amb l’usuari el compte de destinació, els recomptes i les incidències. Quan autoritzi la importació, calcula el SHA-256 del ZIP acabat i invoca `importArchive` amb `sha256`. Reutilitza la connexió MCP d’aquest entorn. Si falta `archive:import`, demana’l una sola vegada des del connector, juntament amb els permisos que ja té la connexió. Si es denega o torna a faltar, atura els intents i comprova la connexió. No registris un altre client OAuth ni tornis a iniciar sessió per consultar el progrés.
 
 Envia els bytes exactes al servei de Verifart indicat a la resposta de l’eina, amb el mètode, el tipus de contingut i la capçalera d’autorització que retorna. Per exemple, en un entorn amb terminal, amb els valors de la resposta a les variables corresponents:
 

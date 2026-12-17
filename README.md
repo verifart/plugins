@@ -43,12 +43,18 @@ Per a producció, utilitza `claude plugin install verifart@verifart`.
 
 ## Altres clients MCP
 
-Configura **Streamable HTTP** i **OAuth** amb registre dinàmic. La connexió directa al servidor dona accés a les eines. Els paquets també inclouen les instruccions de treball general i d’importació.
+Configura **Streamable HTTP** i **OAuth**. Codex i ChatGPT poden identificar-se amb CIMD. Els altres clients poden utilitzar el registre dinàmic. La connexió directa al servidor dona accés a les eines. Els paquets també inclouen les instruccions de treball general i d’importació.
 
 - Demo — `https://demo.verifart.cat/mcp`
 - Producció — `https://app.verifart.cat/mcp`
 
-La connexió inicial demana permisos de lectura. Revisa qualsevol ampliació abans d’autoritzar-la. Pots revocar l’accés a **Configuració → Aplicacions autoritzades** de Verifart.
+## Permisos i reconnexió
+
+Amb **Autoritza la gestió** concedeixes de cop la lectura i l’escriptura de tots sis recursos. També pots triar **Només lectura**. La importació massiva requereix un permís addicional. Si el client ja especifica una selecció concreta, revisa els permisos que apareixen al formulari.
+
+Utilitza la mateixa connexió en cada conversa. El client renova l’accés fins a 30 dies. Executar `codex mcp login` inicia un altre consentiment. Les confirmacions per executar eines depenen del client.
+
+Si abans tenies diverses connexions, comprova que la nova et funciona i revoca les antigues a **Configuració → Aplicacions autoritzades**. Amb CIMD, revocar Codex o ChatGPT tanca totes les seves sessions del compte en aquell entorn.
 
 ## Actualitzacions i ajuda
 
