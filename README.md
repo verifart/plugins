@@ -2,7 +2,7 @@
 
 # Connectors de Verifart
 
-Gestiona la facturació en català des del teu assistent d’IA. Pots consultar contactes i factures, preparar pressupostos i albarans, registrar compres i importar l’històric del negoci.
+Gestiona la facturació en català des del teu assistent d’IA. Pots consultar contactes i serveis, preparar pressupostos, albarans, factures i tiquets, duplicar documents, registrar compres, exportar llistats en CSV i importar l’històric del negoci.
 
 [Web](https://verifart.cat) · [Guia del connector](https://verifart.cat/docs/mcp/) · [Format dels arxius](https://verifart.cat/docs/format-arxiu/) · [Privadesa](https://verifart.cat/privadesa/)
 
@@ -13,7 +13,17 @@ Gestiona la facturació en català des del teu assistent d’IA. Pots consultar 
 | **Verifart Demo** | Proves amb dades fictícies | [demo.verifart.cat](https://demo.verifart.cat) |
 | **Verifart Producció** | Dades reals del negoci | [app.verifart.cat](https://app.verifart.cat) |
 
-Cada entorn té dades i autoritzacions independents. Abans de connectar-te, entra al compte de Verifart corresponent i revisa l’acord de tractament. Si tens el connector antic que apuntava a la demo, retira’l abans d’instal·lar els nous.
+Cada entorn té dades i autoritzacions independents. Abans de connectar-te, tria el compte de Verifart i revisa l’acord de tractament. Canviar de compte al navegador manté el connector vinculat al compte autoritzat. Si tens el connector antic que apuntava a la demo, retira’l abans d’instal·lar els nous.
+
+## Què pots demanar
+
+- «Quines factures emeses queden per cobrar, incloses les cobrades parcialment?»
+- «Exporta en CSV els albarans d’aquest mes que encara no he enviat per correu.»
+- «Prepara una còpia del pressupost amb la tarifa del client i mostra-me-la abans de desar-la.»
+
+La skill `general` gestiona les consultes, els documents i els canvis en lot. Les factures de venda es desen com a esborranys i les compres queden registrades amb efectes fiscals. Amb el seguiment de cobraments o pagaments activat pots consultar els saldos. Per registrar moviments, aprovar factures o enviar correus, obre Verifart.
+
+La skill `importar` permet preparar un o més ZIP, seguir la importació i reprendre-la si queda en pausa. Consulta el [format d’intercanvi](https://verifart.cat/docs/format-arxiu/) abans de migrar dades. Els moviments i estats de cobrament i pagament queden fora del ZIP.
 
 ## Instal·lació a ChatGPT Desktop
 
@@ -50,7 +60,9 @@ Configura **Streamable HTTP** i **OAuth**. Codex i ChatGPT poden identificar-se 
 
 ## Permisos i reconnexió
 
-Amb **Autoritza la gestió** concedeixes de cop la lectura i l’escriptura de tots sis recursos. També pots triar **Només lectura**. La importació massiva requereix un permís addicional. Si el client ja especifica una selecció concreta, revisa els permisos que apareixen al formulari.
+**Autoritza la gestió** permet llegir i editar contactes, serveis, pressupostos, albarans, factures i compres, i consultar els missatges de venda (`messages:read`). **Només lectura** inclou les set consultes. Els permisos depenen del teu rol al compte. Només un administrador pot autoritzar la importació massiva (`archive:import`) per separat.
+
+Revisa els permisos que apareixen al formulari. Si amplies l’accés d’una connexió, inclou també els permisos que vulguis conservar.
 
 Utilitza la mateixa connexió en cada conversa. El client renova l’accés fins a 30 dies. Executar `codex mcp login` inicia un altre consentiment. Les confirmacions per executar eines depenen del client.
 
@@ -61,5 +73,7 @@ Si abans tenies diverses connexions, comprova que la nova et funciona i revoca l
 Els connectors es mantenen directament en aquest repositori. Cada client decideix quan actualitza la còpia instal·lada.
 
 Per publicar canvis, edita [Verifart Demo](plugins/verifart-demo/) o [Verifart Producció](plugins/verifart/). Si el canvi és comú, aplica’l als dos entorns. Actualitza la versió a `plugin.json`, `.codex-plugin/plugin.json` i `.claude-plugin/plugin.json` de cada connector modificat. Executa `python3 check.py` abans de publicar.
+
+Si tens el codi de Verifart en local, executa també `python3 check.py --docs ../verifart/docs` amb el camí al directori de documentació. Això comprova que les skills esmentin totes les operacions amb OAuth de `openapi.json` i que la guia inclosa coincideixi amb `public/format-arxiu.md`.
 
 Per demanar ajuda, escriu a [info@verifart.cat](mailto:info@verifart.cat). Evita publicar factures, NIF, dades personals o credencials a les incidències de GitHub.

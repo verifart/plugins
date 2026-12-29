@@ -1,10 +1,10 @@
 {
   "name": "verifart-demo",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": {
     "name": "Verifart"
   },
-  "description": "Verifart Demo · Consulta contactes i factures, prepara pressupostos i importa històrics.",
+  "description": "Verifart Demo · Gestiona contactes i documents, consulta saldos, exporta CSV i importa històrics.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
