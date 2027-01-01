@@ -25,6 +25,16 @@ La skill `general` gestiona les consultes, els documents i els canvis en lot. Le
 
 La skill `importar` permet preparar un o més ZIP, seguir la importació i reprendre-la si queda en pausa. Consulta el [format d’intercanvi](https://verifart.cat/docs/format-arxiu/) abans de migrar dades. Els moviments i estats de cobrament i pagament queden fora del ZIP.
 
+## ChatGPT al web i Dot
+
+1. Obre [Connectors](https://chatgpt.com/plugins) al web i tria **Afegeix → Afegeix un servidor MCP personalitzat**. Cal que el compte i l’espai de treball ho permetin.
+2. Escriu **Verifart** i enganxa `https://app.verifart.cat/mcp`. Per fer proves, tria **Verifart Demo** i `https://demo.verifart.cat/mcp`.
+3. Deixa **OAuth** amb la configuració automàtica. Revisa el domini i l’avís de riscos. Si hi estàs d’acord, marca **Ho entenc i vull continuar** i prem **Crea com a connector**.
+4. Prem **Connecta**, comprova el compte de Verifart i tria **Només lectura** o **Autoritza la gestió**.
+5. En una conversa nova, escriu `@Verifart`, selecciona el connector i demana «Consulta les unitats de mesura amb listMeasureUnits». A Dot, escriu `@Verifart` i selecciona la mateixa connexió de ChatGPT.
+
+La instal·lació directa fa servir les eines del servidor. No cal pujar cap ZIP ni instal·lar les skills. Si a la fitxa de l’aplicació no hi ha eines o si n’afegim de noves, obre **Configuració → Connectors → Verifart → Actualitza les eines** i torna-ho a provar en una conversa nova. [Guia d’OpenAI](https://developers.openai.com/plugins/deploy/connect-chatgpt)
+
 ## Instal·lació a ChatGPT Desktop
 
 1. Obre **Connectors → Afegeix → Afegeix un mercat web**. El nom pot variar segons la versió de l’app.
